@@ -1,0 +1,33 @@
+# Serbia Open Data Explorer
+
+## Working with Milan
+
+- Lead with the result or next action. Limit lists to five items, number multi-step work, and report progress during longer tasks. Use concrete time estimates when needed. Distinguish what you verified from what remains uncertain.
+- Carry clear requests through their necessary follow-ups. Resolve routine, reversible choices yourself. Ask one focused question when the answer changes the outcome. Discuss major rewrites, breaking changes and new dependencies first. Confirm destructive actions.
+- Inspect the branch, worktree and staged changes before editing. Preserve existing work and keep task changes on a task branch. Follow local conventions, investigate the cause of bugs, and make the smallest effective change.
+- Run the applicable checks and report what passed. Commit the task changes, run Git hooks normally, merge through the repository’s usual process and verify the result on freshly fetched `origin/main`.
+- Ask delegated agents to read this repository’s `AGENTS.md`. Reuse the existing harness. Superpowers and ECC are opt-in references. Ask Milan before adding hooks, MCP servers or installers.
+
+## Android emulator review
+
+After each app change, rebuild and relaunch the affected app on a visible Android emulator. Open the changed screen, verify it is in the foreground, and leave it running for Milan to inspect. When changing several apps, use a separate emulator for each when available.
+
+## App and feature workflow
+
+The app searches the public dataset catalog at `https://data.gov.rs/api/1/`. Show user-facing text in Serbian Latin. Use Riverpod for state management and GoRouter for navigation. See the [README](README.md) for setup, API endpoints and the app structure.
+
+Before implementing a feature, read the [implementation plan](.cursor/plans/serbia_open_data_explorer_implementation_483c036c.plan.md) for the current phase and tasks. Follow the [Flutter conventions](.cursor/skills/flutter-developer/SKILL.md). Plan the feature, implement the API and models first, integrate the Flutter UI and navigation, and have QA cover both layers before merging. When delegating, use the backend, frontend and QA roles for those responsibilities.
+
+## Project development conventions
+
+- Start features and bug fixes with a failing test, implement the smallest passing change, then refactor with tests green. Exercise real behavior and capture expected error output in tests. Keep failing tests in place while investigating them.
+- Use domain names and the surrounding code style. Begin handwritten code files with two `ABOUTME:` comment lines explaining their purpose. Preserve accurate comments and use the formatter for whitespace changes. Get Milan’s approval before adding backward-compatibility behavior.
+- Read [JOURNAL.md](JOURNAL.md) for relevant decisions at the start of work. Append durable findings and their rationale. Use the agent’s task list to track open work and confirm with Milan before dropping a task.
+
+## Running and testing
+
+Run `flutter pub get` to set up and `flutter run` to launch. Run `flutter analyze` and `flutter test` to verify. Merge after the tests pass.
+
+- End-to-end coverage uses the real data.gov.rs API, without fakes or provider overrides. The API client tests need network access.
+- App flow tests may use a fake API client. Tag those tests `integration`. Use `flutter test --tags=integration` to select that group. `flutter test --exclude-tags=integration` skips the tagged group and still includes real API tests.
+- Widget and unit tests may use provider overrides or fixed data to assert actual UI or logic behavior.
