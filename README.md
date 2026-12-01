@@ -1,108 +1,24 @@
 # Serbia Open Data Explorer
 
-A mobile catalog for Serbian open datasets. Browse, search, and discover public data from [data.gov.rs](https://data.gov.rs) in a simple, app-style experience.
+**Otvoreni podaci Srbije** is a Flutter app for searching Serbia’s open data catalog from a phone. Journalists, students and developers can find a dataset, see who published it and open the original files. The interface is in Serbian Latin script. [Browse the source catalog](https://data.gov.rs/sr/datasets/).
 
----
+## Find a dataset you can use
 
-## About
+Looking for price lists you can open in a spreadsheet? Search for `cenovnik` (price list), open **Filteri** and choose **CSV** under **Format**. Open a result to see its publisher, last update and available files. Tap a file to open it with your device’s browser or another compatible app.
 
-Serbia Open Data Explorer lets you explore the Serbian open data portal from your phone. Think of it as a **catalog app for public data**: search by title or description, narrow results with filters, and open any dataset to read the description, see the publisher and update frequency, and follow links to download files (CSV, JSON, XLS, and more).
+You can also filter by organization, license or update frequency. The app reads catalog records from the portal as you browse, so an internet connection is required. Each publisher supplies its own files and update schedule.
 
-The app is built for anyone who works with Serbian open data—**journalists**, **students**, **developers**, and **NGOs**—and uses the official [data.gov.rs API](https://data.gov.rs/api/1/) as its backend. The UI is in Serbian (latin script).
+## Run locally
 
----
+Use a Flutter SDK that includes Dart 3.11 or a compatible later 3.x version. With an emulator running or a device connected, run these commands from the repository root.
 
-## Features
-
-- **Search** — Find datasets by title or description.
-- **Filters** — Narrow by organization, license, update frequency, and file format (e.g. CSV, JSON, XLS).
-- **Dataset detail** — Full description, publisher, update frequency, and a list of resources with download links.
-- **Download links** — Open resource URLs in the browser or system handler.
-
----
-
-## Tech stack
-
-- **Flutter** — Cross-platform mobile UI
-- **Riverpod** — State management
-- **Go Router** — Navigation and routing
-- **data.gov.rs API** — Dataset catalog and metadata
-
----
-
-## Prerequisites
-
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) (stable channel; project uses SDK ^3.11.0)
-
----
-
-## Getting started
-
-1. **Clone the repository**
-
-   ```bash
-   git clone <repository-url>
-   cd serbia_open_data_explorer
-   ```
-
-2. **Install hooks** (recommended for consistent checks before commit)
-
-   ```bash
-   git config core.hooksPath .githooks
-   ```
-
-3. **Install dependencies and run**
-
-   ```bash
-   flutter pub get
-   flutter run
-   ```
-
----
-
-## Development
-
-### Run the app
-
-```bash
+```sh
+flutter pub get
 flutter run
 ```
 
-### Tests
+## Explore the code
 
-Run all tests:
+The [API client](lib/src/data/api/data_gov_rs_api_client.dart) reads datasets and filter options from the [data.gov.rs API](https://data.gov.rs/api/1/). [Riverpod providers](lib/src/data/providers/dataset_providers.dart) manage search and pagination. [GoRouter](lib/src/routing/app_router.dart) connects the [catalog and detail screens](lib/src/presentation/).
 
-```bash
-flutter test
-```
-
-Exclude integration tests (flow test that uses a fake API client; use when you want only real-API tests or when offline):
-
-```bash
-flutter test --exclude-tags=integration
-```
-
-### Static analysis
-
-```bash
-flutter analyze
-```
-
----
-
-## API
-
-The app uses the Serbian open data portal API:
-
-- **Base URL:** [https://data.gov.rs/api/1/](https://data.gov.rs/api/1/)
-
-All dataset and resource metadata are loaded from this API.
-
----
-
-## Project structure
-
-- `lib/src/data/` — API client, models, and Riverpod providers
-- `lib/src/presentation/` — Screens and UI
-- `lib/src/routing/` — Route definitions and Go Router configuration
-- `test/` — Unit and integration tests
+Run `flutter analyze` and `flutter test` to check a change. The API tests contact the live portal. See the [development guide](AGENTS.md) for Git hook setup or [open an issue](https://github.com/rus89/serbia_open_data_explorer/issues) to report a problem.
