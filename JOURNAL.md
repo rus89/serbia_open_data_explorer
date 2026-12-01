@@ -26,3 +26,7 @@ description: They use it to remember the most important elements about the proje
 
 - Refactored routing: home UI (search, filters, list, tiles) moved from `app_router.dart` into `lib/src/presentation/home_screen.dart`. Router file now only configures GoRouter and ShellRoute; `HomeScreen` is the public widget used for the home route. Behavior unchanged; `flutter analyze` and full test suite pass.
 - Updated implementation plan: “Current state” reflects actual codebase (Phases 1–6 done, real deps), “Suggested directory layout” renamed to “as-built” and updated (presentation/home_screen.dart, theme, filter_options, resource). Dependencies section aligned with pubspec (no riverpod_annotation/riverpod_generator). Marked todo “Analyze this initial plan with the execution and implementation” as completed.
+
+## 2026-12-01 — Shared agent tools
+
+The Git task checker and both shared skills travel with the app so a standalone checkout can use them. Each skill has one source under `.agents/skills/` and a local Claude discovery link.
