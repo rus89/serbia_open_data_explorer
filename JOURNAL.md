@@ -60,3 +60,10 @@ The Git task checker and both shared skills travel with the app so a standalone 
   `com.serbiaOpenData.openDataExplorer/.MainActivity`. App left open for review.
 - The existing transitive lockfile was preserved after required dependency setup;
   this disclosure change adds no package dependency.
+
+## 2026-12-02 — Project Dart and Flutter MCP
+
+The repository registers the SDK’s Dart MCP server for supported agents so a
+trusted clone can use live Flutter inspection. The Explorer pilot attached to
+a running Android debug app and the server returned the visible widget tree
+and a controlled Flutter runtime error.
