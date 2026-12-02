@@ -18,6 +18,10 @@ Every commit checks staged Dart formatting without changing the index or working
 
 Use the project’s `dart` MCP server in a trusted checkout. Put the Dart executable from your Flutter SDK on the agent’s PATH and open a new agent session after checkout. To inspect a running debug app, use `flutter --print-dtd run -d <device-id>` or `flutter --print-dtd attach -d <device-id> --app-id <package-id>`. Connect MCP to the Dart Tooling Daemon URI printed by Flutter. Use the MCP tools for live widget trees and runtime errors.
 
+### Google Developer Knowledge pilot
+
+For official Flutter and Android documentation, set `GOOGLE_DEVELOPER_KNOWLEDGE_API_KEY` locally using a key restricted to the Developer Knowledge API. Start a trusted Explorer session with `codex -c 'mcp_servers.google-developer-knowledge.enabled=true'`. The pilot is opt-in per session.
+
 ## Agent skills
 
 - After each app change, follow [Android emulator review](.agents/skills/android-emulator-review/SKILL.md) to rebuild, open the changed screen on a visible emulator, verify it is in the foreground and leave it running for Milan. Use a separate emulator per changed app when available.

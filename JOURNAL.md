@@ -67,3 +67,9 @@ The repository registers the SDK’s Dart MCP server for supported agents so a
 trusted clone can use live Flutter inspection. The Explorer pilot attached to
 a running Android debug app and the server returned the visible widget tree
 and a controlled Flutter runtime error.
+
+Explorer also has an opt-in Codex configuration for Google Developer
+Knowledge. Its dedicated Cloud project returned official Flutter references
+for a documentation search through the remote MCP server. Credentials live
+in local secret storage and project configuration reads the key from the
+agent’s environment.

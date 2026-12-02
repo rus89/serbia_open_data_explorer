@@ -1,3 +1,8 @@
 [mcp_servers.dart]
 command = "dart"
 args = ["mcp-server"]
+
+[mcp_servers.google-developer-knowledge]
+url = "https://developerknowledge.googleapis.com/mcp"
+env_http_headers = { "X-Goog-Api-Key" = "GOOGLE_DEVELOPER_KNOWLEDGE_API_KEY" }
+enabled = false
