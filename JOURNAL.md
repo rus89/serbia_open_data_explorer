@@ -73,3 +73,9 @@ Knowledge. Its dedicated Cloud project returned official Flutter references
 for a documentation search through the remote MCP server. Credentials live
 in local secret storage and project configuration reads the key from the
 agent’s environment.
+
+## 2026-12-02 — Remove unused agent integration
+
+Removed the requested unused agent configuration from the repository.
+The existing harness and normal Git checks remain sufficient for this
+configuration-only removal; app code and dependencies are unchanged.
