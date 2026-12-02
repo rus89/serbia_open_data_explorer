@@ -4,20 +4,33 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-const _portalUrl = 'https://data.gov.rs';
+import '../data/models/government_sources.dart';
 
 /// About screen: app description, who it's for, and link to the open data portal.
-class AboutScreen extends StatelessWidget {
+class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
 
-  Future<void> _openPortal(BuildContext context) async {
-    final uri = Uri.parse(_portalUrl);
-    final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (context.mounted && !launched) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Nije moguće otvoriti portal.')),
+  @override
+  State<AboutScreen> createState() => _AboutScreenState();
+}
+
+class _AboutScreenState extends State<AboutScreen> {
+  late final Future<GovernmentSources> _sources = GovernmentSources.load();
+
+  Future<void> _openSource(BuildContext context, String url) async {
+    try {
+      final launched = await launchUrl(
+        Uri.parse(url),
+        mode: LaunchMode.externalApplication,
       );
+      if (launched || !context.mounted) return;
+    } on Exception catch (_) {
+      if (!context.mounted) return;
     }
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: SelectableText('Nije moguće otvoriti izvor. $url')),
+    );
   }
 
   @override
@@ -45,6 +58,30 @@ class AboutScreen extends StatelessWidget {
               color: colorScheme.onSurfaceVariant,
               height: 1.5,
             ),
+          ),
+          const SizedBox(height: 16),
+          FutureBuilder<GovernmentSources>(
+            future: _sources,
+            builder: (context, snapshot) {
+              if (snapshot.hasError) {
+                return const Text('Nije moguće učitati izvore podataka.');
+              }
+              final sources = snapshot.data;
+              if (sources == null) return const LinearProgressIndicator();
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(sources.disclaimer, style: textTheme.bodyLarge),
+                  const SizedBox(height: 12),
+                  for (final source in sources.sources)
+                    FilledButton.icon(
+                      onPressed: () => _openSource(context, source.url),
+                      icon: const Icon(Icons.open_in_new, size: 20),
+                      label: Text(source.label),
+                    ),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 24),
           Text(
@@ -88,18 +125,13 @@ class AboutScreen extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'Svi podaci dolaze sa zvaničnog portala otvorenih podataka.',
+            'Katalog dolazi sa Portala otvorenih podataka kojim upravlja Kancelarija za informacione tehnologije i elektronsku upravu. Izdavač i izvor svakog pojedinačnog skupa navedeni su na ekranu sa detaljima, uz link do skupa na portalu i resurse za preuzimanje.',
             style: textTheme.bodyMedium?.copyWith(
               color: colorScheme.onSurfaceVariant,
               height: 1.5,
             ),
           ),
-          const SizedBox(height: 12),
-          FilledButton.icon(
-            onPressed: () => _openPortal(context),
-            icon: const Icon(Icons.open_in_new, size: 20),
-            label: const Text('Otvori data.gov.rs'),
-          ),
+
           const SizedBox(height: 24),
           Text(
             'O projektu',

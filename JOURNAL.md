@@ -30,3 +30,33 @@ description: They use it to remember the most important elements about the proje
 ## 2026-12-01 — Shared agent tools
 
 The Git task checker and both shared skills travel with the app so a standalone checkout can use them. Each skill has one source under `.agents/skills/` and a local Claude discovery link.
+
+
+## 2026-12-02 — Government source disclosure
+
+- About loads its exact independence disclaimer and official source action from
+  `assets/government_sources.json`; `aso/sr-full-description.txt` repeats the
+  disclaimer in the first paragraph and puts each official source URL on its own
+  line. Existing information and support/dataset resource destinations remain.
+- The reachable navigation regression pins expected copy and URL independently
+  of the manifest so deleting both the manifest source and listing source cannot
+  silently remove the disclosure.
+- Android debug/release validation runs locally; government availability checks
+  belong before Play submission via the companion `scripts/aso check-sources`.
+  Public full-description readback is required after an authorized publication.
+- Existing Flutter harness and hooks are sufficient; no dependency, hook, MCP
+  server or reference bundle was added. No Play publication was requested.
+- Explorer remains unpublished: its Serbian description is an internal draft.
+  The portal operator is confirmed by the official IT/eGovernment Office page
+  https://www.ite.gov.rs/tekst/10272/portal-otvorenih-podataka.php . The catalog
+  source is intentionally stable while each dataset retains its own publisher,
+  portal and resource links.
+- Verification: `flutter analyze --no-pub` is clean and `flutter test --no-pub`
+  passes 23 tests, including `test/government_disclosure_test.dart`. Live
+  `aso check-sources` passed on 2026-12-02. Listing publication is unverified.
+- Android debug APK rebuilt through `checkGovernmentDisclosure` (both offline
+  tests passed) and replace-installed on emulator-5560. Actual About shows the
+  exact disclaimer and official catalog action; resumed activity is
+  `com.serbiaOpenData.openDataExplorer/.MainActivity`. App left open for review.
+- The existing transitive lockfile was preserved after required dependency setup;
+  this disclosure change adds no package dependency.

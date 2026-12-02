@@ -1,0 +1,10 @@
+Otvoreni podaci Srbije omogućavaju pregled i pretragu kataloga otvorenih podataka Republike Srbije. Ova aplikacija ne predstavlja nijedan državni organ. Ovo je nezavisan lični projekat koji olakšava pristup javno dostupnim podacima.
+
+Pretražujte skupove podataka po naslovu ili opisu i sužavajte rezultate filterima za organizaciju, licencu, učestalost ažuriranja i format. Otvorite skup da pogledate opis, izdavača, učestalost ažuriranja i dostupne resurse za preuzimanje, poput CSV, JSON i XLS datoteka.
+
+Izvor kataloga je Portal otvorenih podataka Republike Srbije, kojim upravlja Kancelarija za informacione tehnologije i elektronsku upravu:
+https://data.gov.rs/sr/datasets/
+
+Svaki skup ima svog izdavača, navedenog na ekranu sa detaljima. Link do izvornog skupa na portalu i linkovi do resursa omogućavaju proveru porekla i uslova korišćenja podataka. Katalog se menja; dostupnost, tačnost i ažurnost zavise od izdavača izvornog skupa.
+
+Aplikacija je namenjena novinarima, studentima, programerima, nevladinim organizacijama i drugim korisnicima otvorenih podataka u Srbiji. Za učitavanje kataloga i otvaranje izvora potrebna je internet veza.
